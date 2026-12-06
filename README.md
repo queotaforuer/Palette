@@ -27,6 +27,21 @@ so the editor sees the same installed packages as the terminal.
 
 **Windows (PowerShell)**
 
+```$ErrorActionPreference = "Stop"
+
+git clone https://github.com/queotaforuer/Palette.git
+cd Palette
+
+py -3.12 -m venv .venv
+
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+.\.venv\Scripts\python.exe main.py```
+
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
