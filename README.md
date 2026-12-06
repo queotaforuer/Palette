@@ -8,10 +8,7 @@ Install Python 3.12 or newer with Tcl/Tk support (the python.org installers incl
 
 **macOS (Terminal)**
 
-Install Python 3.12 from python.org. Do not use `/usr/bin/python3`: the
-Apple-supplied Tk 8.5 can open a window without drawing the interface.
-If `.venv` already exists and was created with Apple's Python, rename it
-before creating a new one.
+Install Python 3.12 from python.org. Do not use `/usr/bin/python3`: the Apple-supplied Tk 8.5 can open a window without drawing the interface. If `.venv` already exists and was created with Apple's Python, rename it before creating a new one.
 
 ```sh
 /Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 -m venv .venv
@@ -21,34 +18,35 @@ python -c 'import sys, tkinter, PIL; print(sys.executable, tkinter.TkVersion, PI
 python main.py
 ```
 
-For a newer python.org release, substitute its version in the first command.
-In VS Code, run **Python: Select Interpreter** and choose `.venv/bin/python`
-so the editor sees the same installed packages as the terminal.
+For a newer python.org release, substitute its version in the first command. In VS Code, run **Python: Select Interpreter** and choose `.venv/bin/python` so the editor sees the same installed packages as the terminal.
 
-**Windows (PowerShell)**
+**Windows (PowerShell) — quick start**
 
-```$ErrorActionPreference = "Stop"
-
-git clone https://github.com/queotaforuer/Palette.git
-cd Palette
-
-py -3.12 -m venv .venv
-
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-
-.\.venv\Scripts\python.exe main.py```
+Install Git and Python 3.12 first, then paste this entire block into PowerShell. It clones the repository, creates an isolated environment, installs dependencies, runs the tests, and launches the app. It does **not** build an EXE.
 
 ```powershell
+$ErrorActionPreference = "Stop"
+
+git clone https://github.com/queotaforuer/Palette.git
+if ($LASTEXITCODE -ne 0) { throw "Git clone failed." }
+Set-Location Palette
+
 py -3.12 -m venv .venv
+if ($LASTEXITCODE -ne 0) { throw "Could not create the virtual environment. Check that Python 3.12 is installed." }
+
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+if ($LASTEXITCODE -ne 0) { throw "Could not upgrade pip." }
+
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+if ($LASTEXITCODE -ne 0) { throw "Could not install requirements." }
+
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+if ($LASTEXITCODE -ne 0) { throw "Tests failed; the app was not launched." }
+
 .\.venv\Scripts\python.exe main.py
 ```
 
-If using a newer Python version on Windows, replace `-3.12` with the installed version. In an activated environment, `python main.py` launches the app directly.
+If using a newer Python version on Windows, replace `-3.12` with the installed version. If the `Palette` folder already exists, open PowerShell in its parent directory and remove or rename the old folder before running the quick-start block again.
 
 ## Local storage
 
